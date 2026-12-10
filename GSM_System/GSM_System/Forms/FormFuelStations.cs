@@ -26,7 +26,6 @@ public partial class FormFuelStations : Form
     }
 
     private void LoadList() => dataGridViewFuelStations.DataSource = _fuelStationRepository.ReadFuelStations();
-
     private bool TryGetIdentifierFromSelectedRow(out int id)
     {
         id = 0;
