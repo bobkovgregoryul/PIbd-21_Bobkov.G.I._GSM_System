@@ -22,7 +22,7 @@ public partial class FormRefill : Form
         _refillRepository = refillRepository ?? throw new ArgumentNullException(nameof(refillRepository));
 
         comboBoxFuelType.DataSource = fuelStationRepository.ReadFuelStations();
-        comboBoxFuelType.DisplayMember = "Type";
+        comboBoxFuelType.DisplayMember = "Name";
         comboBoxFuelType.ValueMember = "Id";
 
         comboBoxCar.DataSource = carRepository.ReadCars();

@@ -1,7 +1,10 @@
 using GSM_System.Data;
+using GSM_System.Forms;
+using GSM_System.Reports;
 using GSM_System.Repositories;
 using GSM_System.Repositories.Implementations;
 using Microsoft.Extensions.Configuration;
+using PdfSharp;
 using Serilog;
 using Unity;
 
@@ -18,6 +21,7 @@ internal static class Program
         // To customize application configuration such as set high DPI settings or default font,
         // see https://aka.ms/applicationconfiguration.
         AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+        PdfSharpLicense.SetAgplLicense();
 
         var configuration = new ConfigurationBuilder()
             .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)

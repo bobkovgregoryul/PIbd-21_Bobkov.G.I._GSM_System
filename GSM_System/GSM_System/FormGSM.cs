@@ -83,4 +83,52 @@ public partial class FormGSM : Form
             MessageBox.Show(ex.Message, "Не удалось загрузить форму", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
+
+    private void WordReportToolStripMenuItem_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            _container.Resolve<FormReportWord>().ShowDialog();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Не удалось загрузить форму", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void OperationsExcelToolStripMenuItem_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            _container.Resolve<FormReportExcel>().ShowDialog();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Не удалось загрузить форму", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void PDFToolStripMenuItem_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            _container.Resolve<FormReportPdf>().ShowDialog();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Не удалось загрузить форму", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void ExcelAdditionToolStripMenuItem_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            _container.Resolve<FormReportCarHistoryExcel>().ShowDialog();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
 }
