@@ -66,22 +66,22 @@ public partial class FormRouteSheets : Form
 
     private void ButtonDelete_Click(object sender, EventArgs e)
     {
+
+        if (!TryGetIdentifierFromSelectedRow(out var findId))
+            return;
+
+        if (MessageBox.Show("Удалить запись?", "Удаление", MessageBoxButtons.YesNo) != DialogResult.Yes)
+            return;
+
+        try
         {
-            if (!TryGetIdentifierFromSelectedRow(out var findId))
-                return;
-
-            if (MessageBox.Show("Удалить запись?", "Удаление", MessageBoxButtons.YesNo) != DialogResult.Yes)
-                return;
-
-            try
-            {
-                _routeSheetRepository.DeleteTrip(findId);
-                LoadList();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "Ошибка при удалении", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            _routeSheetRepository.DeleteTrip(findId);
+            LoadList();
         }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Ошибка при удалении", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
     }
 }

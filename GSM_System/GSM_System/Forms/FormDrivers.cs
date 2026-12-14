@@ -26,7 +26,6 @@ public partial class FormDrivers : Form
     }
 
     private void LoadList() => dataGridViewDrivers.DataSource = _driverRepository.ReadDrivers();
-
     private bool TryGetIdentifierFromSelectedRow(out int id)
     {
         id = 0;

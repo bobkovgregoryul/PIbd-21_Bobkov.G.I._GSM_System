@@ -37,7 +37,6 @@ public partial class FormCars : Form
     }
 
     private void LoadList() => dataGridViewCars.DataSource = _carRepository.ReadCars();
-
     private bool TryGetIdentifierFromSelectedRow(out int id)
     {
         id = 0;

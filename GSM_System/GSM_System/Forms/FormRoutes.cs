@@ -27,7 +27,6 @@ public partial class FormRoutes : Form
     }
 
     private void LoadList() => dataGridViewRoutes.DataSource = _routeRepository.ReadRoutes();
-
     private bool TryGetIdentifierFromSelectedRow(out int id)
     {
         id = 0;

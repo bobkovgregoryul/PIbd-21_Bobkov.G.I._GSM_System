@@ -30,8 +30,14 @@ public partial class FormRouteSheet : Form
         comboBoxDriver.DisplayMember = "FirstName";
         comboBoxDriver.ValueMember = "Id";
 
-        ColumnStart.DataSource = routeRepository.ReadRoutes();
-        ColumnStart.DisplayMember = "StartPoint";
+        ColumnStart.DataSource = routeRepository.ReadRoutes()
+            .Select(r => new
+            {
+                r.Id,
+                FullRoute = $"{r.StartPoint} — {r.EndPoint}"
+            })
+            .ToList();
+        ColumnStart.DisplayMember = "FullRoute";
         ColumnStart.ValueMember = "Id";
     }
 
@@ -57,6 +63,11 @@ public partial class FormRouteSheet : Form
             if (comboBoxCar.SelectedIndex < 0 || comboBoxDriver.SelectedIndex < 0 || trips.Count == 0 || numericUpDownConsumption.Value <= 0 || dateTimePickerStart.Value >= dateTimePickerEnd.Value)
             {
                 throw new Exception("Имеются незаполненные поля");
+            }
+
+            if (trips.Select(t => t.RouteId).Distinct().Count() != trips.Count)
+            {
+                throw new Exception("Один и тот же маршрут нельзя выбрать дважды в одном маршрутном листе");
             }
 
             _routeSheetRepository.CreateTrip(RouteSheet.CreateOperation(
