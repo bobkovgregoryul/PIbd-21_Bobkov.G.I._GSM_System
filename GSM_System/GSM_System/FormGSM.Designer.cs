@@ -39,6 +39,10 @@
             toolStripMenuItemRefill = new ToolStripMenuItem();
             toolStripMenuItemTrip = new ToolStripMenuItem();
             FinalDocument = new ToolStripMenuItem();
+            WordReportToolStripMenuItem = new ToolStripMenuItem();
+            OperationsExcelToolStripMenuItem = new ToolStripMenuItem();
+            PDFToolStripMenuItem = new ToolStripMenuItem();
+            ExcelAdditionToolStripMenuItem = new ToolStripMenuItem();
             menuStrip.SuspendLayout();
             SuspendLayout();
             // 
@@ -62,28 +66,28 @@
             // toolStripMenuItemCar
             // 
             toolStripMenuItemCar.Name = "toolStripMenuItemCar";
-            toolStripMenuItemCar.Size = new Size(224, 26);
+            toolStripMenuItemCar.Size = new Size(157, 26);
             toolStripMenuItemCar.Text = "Машина";
             toolStripMenuItemCar.Click += ToolStripMenuItemCar_Click;
             // 
             // toolStripMenuItemDriver
             // 
             toolStripMenuItemDriver.Name = "toolStripMenuItemDriver";
-            toolStripMenuItemDriver.Size = new Size(224, 26);
+            toolStripMenuItemDriver.Size = new Size(157, 26);
             toolStripMenuItemDriver.Text = "Водитель";
             toolStripMenuItemDriver.Click += ToolStripMenuItemDriver_Click;
             // 
             // toolStripMenuItemFuelStation
             // 
             toolStripMenuItemFuelStation.Name = "toolStripMenuItemFuelStation";
-            toolStripMenuItemFuelStation.Size = new Size(224, 26);
+            toolStripMenuItemFuelStation.Size = new Size(157, 26);
             toolStripMenuItemFuelStation.Text = "АЗС";
             toolStripMenuItemFuelStation.Click += ToolStripMenuItemFuelStation_Click;
             // 
             // toolStripMenuItemRoute
             // 
             toolStripMenuItemRoute.Name = "toolStripMenuItemRoute";
-            toolStripMenuItemRoute.Size = new Size(224, 26);
+            toolStripMenuItemRoute.Size = new Size(157, 26);
             toolStripMenuItemRoute.Text = "Маршрут";
             toolStripMenuItemRoute.Click += ToolStripMenuItemRoute_Click;
             // 
@@ -97,22 +101,51 @@
             // toolStripMenuItemRefill
             // 
             toolStripMenuItemRefill.Name = "toolStripMenuItemRefill";
-            toolStripMenuItemRefill.Size = new Size(224, 26);
+            toolStripMenuItemRefill.Size = new Size(221, 26);
             toolStripMenuItemRefill.Text = "Заправка машины";
             toolStripMenuItemRefill.Click += ToolStripMenuItemRefill_Click;
             // 
             // toolStripMenuItemTrip
             // 
             toolStripMenuItemTrip.Name = "toolStripMenuItemTrip";
-            toolStripMenuItemTrip.Size = new Size(224, 26);
+            toolStripMenuItemTrip.Size = new Size(221, 26);
             toolStripMenuItemTrip.Text = "Выбор маршрута";
             toolStripMenuItemTrip.Click += ToolStripMenuItemTrip_Click;
             // 
             // FinalDocument
             // 
+            FinalDocument.DropDownItems.AddRange(new ToolStripItem[] { WordReportToolStripMenuItem, OperationsExcelToolStripMenuItem, PDFToolStripMenuItem, ExcelAdditionToolStripMenuItem });
             FinalDocument.Name = "FinalDocument";
             FinalDocument.Size = new Size(73, 24);
             FinalDocument.Text = "Отчеты";
+            // 
+            // WordReportToolStripMenuItem
+            // 
+            WordReportToolStripMenuItem.Name = "WordReportToolStripMenuItem";
+            WordReportToolStripMenuItem.Size = new Size(236, 26);
+            WordReportToolStripMenuItem.Text = "Справочники (Word)";
+            WordReportToolStripMenuItem.Click += WordReportToolStripMenuItem_Click;
+            // 
+            // OperationsExcelToolStripMenuItem
+            // 
+            OperationsExcelToolStripMenuItem.Name = "OperationsExcelToolStripMenuItem";
+            OperationsExcelToolStripMenuItem.Size = new Size(236, 26);
+            OperationsExcelToolStripMenuItem.Text = "Операции (Excel)";
+            OperationsExcelToolStripMenuItem.Click += OperationsExcelToolStripMenuItem_Click;
+            // 
+            // PDFToolStripMenuItem
+            // 
+            PDFToolStripMenuItem.Name = "PDFToolStripMenuItem";
+            PDFToolStripMenuItem.Size = new Size(236, 26);
+            PDFToolStripMenuItem.Text = "Диаграмма (PDF)";
+            PDFToolStripMenuItem.Click += PDFToolStripMenuItem_Click;
+            // 
+            // ExcelAdditionToolStripMenuItem
+            // 
+            ExcelAdditionToolStripMenuItem.Name = "ExcelAdditionToolStripMenuItem";
+            ExcelAdditionToolStripMenuItem.Size = new Size(236, 26);
+            ExcelAdditionToolStripMenuItem.Text = "Доп (Excel)";
+            ExcelAdditionToolStripMenuItem.Click += ExcelAdditionToolStripMenuItem_Click;
             // 
             // FormGSM
             // 
@@ -143,5 +176,9 @@
         private ToolStripMenuItem toolStripMenuItemRoute;
         private ToolStripMenuItem toolStripMenuItemRefill;
         private ToolStripMenuItem toolStripMenuItemTrip;
+        private ToolStripMenuItem WordReportToolStripMenuItem;
+        private ToolStripMenuItem OperationsExcelToolStripMenuItem;
+        private ToolStripMenuItem PDFToolStripMenuItem;
+        private ToolStripMenuItem ExcelAdditionToolStripMenuItem;
     }
 }
